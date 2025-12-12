@@ -8,27 +8,50 @@
  * @module @walsys/cloudflare_worker-db_selector
  */
 
-const CACHE_KEY = 'db_selector_health_check';
-const CACHE_TTL = 60; // 60 seconds
+let CACHE_KEY = 'db_selector_health_check';
+let CACHE_TTL = 60; // 60 seconds
+let SHORT_CACHE_TTL = 10; // 10 seconds for secondary selection
 let HEALTH_ENDPOINT = null; // Must be configured via configureHealthEndpoint()
 
 /**
- * Configures the health check endpoint URL.
+ * Configures the health check endpoint URL and cache settings.
  * Must be called before using dbSelect().
  *
  * @param {string} url - The health check endpoint URL
+ * @param {Object} [options] - Optional configuration options
+ * @param {string} [options.cacheKey] - Custom cache key (default: 'db_selector_health_check')
+ * @param {number} [options.cacheTtl] - Cache TTL in seconds for PRIMARY selection (default: 60)
+ * @param {number} [options.shortCacheTtl] - Cache TTL in seconds for SECONDARY selection (default: 10)
  * @throws {Error} If url is not a valid string
  *
  * @example
  * import { configureHealthEndpoint } from '@walsys/cloudflare_worker-db_selector';
  *
+ * // Basic usage
  * configureHealthEndpoint('https://health.example.com/db_select');
+ *
+ * // With custom cache settings
+ * configureHealthEndpoint('https://health.example.com/db_select', {
+ *   cacheKey: 'my_custom_cache_key',
+ *   cacheTtl: 120,        // 2 minutes for primary
+ *   shortCacheTtl: 5      // 5 seconds for secondary
+ * });
  */
-export function configureHealthEndpoint(url) {
+export function configureHealthEndpoint(url, options = {}) {
   if (!url || typeof url !== 'string') {
     throw new Error('Health endpoint URL must be a non-empty string');
   }
   HEALTH_ENDPOINT = url;
+
+  if (options.cacheKey) {
+    CACHE_KEY = options.cacheKey;
+  }
+  if (options.cacheTtl) {
+    CACHE_TTL = options.cacheTtl;
+  }
+  if (options.shortCacheTtl) {
+    SHORT_CACHE_TTL = options.shortCacheTtl;
+  }
 }
 
 /**
@@ -112,7 +135,7 @@ export async function dbSelect(primaryDb, secondaryDb, log = null) {
 
       // Use a shorter cache TTL when secondary is selected to allow faster
       // re-checking of the primary DB. Default TTL is kept for primary/other.
-      const ttl = selection === 'SECONDARY' ? 5 : CACHE_TTL;
+      const ttl = selection === 'SECONDARY' ? SHORT_CACHE_TTL : CACHE_TTL;
 
       const cacheResponse = new Response(selection, {
         headers: {

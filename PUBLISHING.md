@@ -12,7 +12,6 @@ This guide covers how to publish new versions of `@walsys/cloudflare_worker-db_s
 ## Pre-Publishing Checklist
 
 - [ ] All tests pass (`npm test`)
-- [ ] Code is formatted (`npm run format` if available)
 - [ ] CHANGELOG.md is updated with new version
 - [ ] README.md is up to date
 - [ ] Version number follows [Semantic Versioning](https://semver.org/)
