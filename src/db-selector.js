@@ -44,7 +44,8 @@ export function configureHealthEndpoint(url) {
 
 /**
  * Selects the appropriate Hyperdrive database connection based on health check.
- * Uses Cloudflare Cache API with 60s TTL for efficient health check caching.
+ * Uses Cloudflare Cache API (default TTL 60s) for efficient health check caching;
+ * TTL is reduced to 5s when the health endpoint returns 'SECONDARY'.
  *
  * The health check endpoint should return one of three values:
  * - 'PRIMARY': Use the primary database
@@ -109,16 +110,19 @@ export async function dbSelect(primaryDb, secondaryDb, log = null) {
 
       log?.info?.('DB selection from origin', { selection });
 
-      // Store in cache with 60s TTL
+      // Use a shorter cache TTL when secondary is selected to allow faster
+      // re-checking of the primary DB. Default TTL is kept for primary/other.
+      const ttl = selection === 'SECONDARY' ? 5 : CACHE_TTL;
+
       const cacheResponse = new Response(selection, {
         headers: {
-          'Cache-Control': `public, max-age=${CACHE_TTL}`,
+          'Cache-Control': `public, max-age=${ttl}`,
           'Content-Type': 'text/plain',
         },
       });
 
       await cache.put(cacheRequest, cacheResponse);
-      log?.debug?.('Stored selection in cache', { ttl: CACHE_TTL });
+      log?.debug?.('Stored selection in cache', { ttl });
     }
 
     // Validate selection
