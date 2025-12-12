@@ -1,0 +1,53 @@
+# Test files
+test/
+*.test.js
+*.spec.js
+vitest.config.js
+wrangler.test.toml
+
+# Development files
+.github/
+.husky/
+.vscode/
+.editorconfig
+.prettierrc
+
+# Documentation
+CHANGELOG.md
+PUBLISHING.md
+IMPLEMENTATION.md
+
+# Git
+.git/
+.gitignore
+
+# CI/CD
+.travis.yml
+.gitlab-ci.yml
+azure-pipelines.yml
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Dependencies (should be installed by user)
+node_modules/
+
+# Build artifacts
+dist/
+
+# Cloudflare
+.wrangler/
+.dev.vars

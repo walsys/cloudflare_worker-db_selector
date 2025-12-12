@@ -1,0 +1,61 @@
+{
+	"name": "@walsys/cloudflare_worker-db_selector",
+	"version": "1.0.0",
+	"description": "Database selector and failover library for Cloudflare Workers with Hyperdrive support",
+	"type": "module",
+	"main": "./src/db-selector.js",
+	"exports": {
+		".": "./src/db-selector.js"
+	},
+	"scripts": {
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:coverage": "vitest run --coverage"
+	},
+	"keywords": [
+		"cloudflare",
+		"workers",
+		"database",
+		"hyperdrive",
+		"failover",
+		"high-availability",
+		"postgres",
+		"postgresql",
+		"cloudflare-workers",
+		"cache",
+		"health-check"
+	],
+	"author": "WAL Systems",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/walsys/cloudflare_worker-db_selector.git"
+	},
+	"bugs": {
+		"url": "https://github.com/walsys/cloudflare_worker-db_selector/issues"
+	},
+	"homepage": "https://github.com/walsys/cloudflare_worker-db_selector#readme",
+	"engines": {
+		"node": ">=16.0.0"
+	},
+	"files": [
+		"src/db-selector.js",
+		"README.md",
+		"LICENSE"
+	],
+	"peerDependencies": {
+		"@cloudflare/workers-types": "^4.0.0"
+	},
+	"peerDependenciesMeta": {
+		"@cloudflare/workers-types": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@cloudflare/vitest-pool-workers": "^0.10.15",
+		"@vitest/coverage-v8": "^2.1.8",
+		"@vitest/runner": "^2.1.8",
+		"@vitest/snapshot": "^2.1.8",
+		"vitest": "^2.1.8"
+	}
+}
