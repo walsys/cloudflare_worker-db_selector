@@ -2,7 +2,23 @@
 
 This guide covers how to publish new versions of `@walsys/cloudflare_worker-db_selector` to npm.
 
-## Prerequisites
+## Automated Publishing (Recommended)
+
+The repository includes a GitHub Actions workflow that automatically publishes to npm when changes are pushed to the main branch. The workflow:
+
+- Runs all tests to ensure quality
+- Automatically detects if the version needs bumping
+- Increments the patch version if the current version matches the published version
+- Commits the version bump with `[skip ci]` to prevent recursive triggers
+- Publishes to npm using OIDC authentication
+
+**To publish**: Simply push or merge changes to the `main` branch. The workflow handles the rest.
+
+## Manual Publishing (Advanced)
+
+If you need to manually publish (e.g., for major/minor releases), follow these steps:
+
+### Prerequisites
 
 1. **npm Account**: You need an npm account with publish access to the `@walsys` scope
 2. **npm Login**: Run `npm login` and authenticate
@@ -79,10 +95,10 @@ Ensure all tests pass before publishing.
 ### 4. Publish to npm
 
 ```bash
-npm publish --access public
+npm publish
 ```
 
-The `--access public` flag is required for scoped packages (@walsys).
+**Note**: The GitHub Actions workflow handles the `--access public` flag automatically. For manual publishing, you may need to add `--access public` for the first release of a scoped package.
 
 ### 5. Push to GitHub
 
